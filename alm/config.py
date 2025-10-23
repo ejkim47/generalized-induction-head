@@ -1,20 +1,17 @@
 from os.path import join, expanduser, dirname
 import os
-
+path_to_repo = dirname(dirname(os.path.abspath(__file__)))
 if 'ALM_DIR' in os.environ:
     ALM_DIR = os.environ['ALM_DIR']
 else:
-    ALM_DIR = join(dirname(dirname(os.path.abspath(__file__))))
+    ALM_DIR = path_to_repo
 
-DATA_DIR_ROOT = join(ALM_DIR, 'data')
-SAVE_DIR_ROOT = join(ALM_DIR, 'results')
+DATA_DIR_ROOT = join(ALM_DIR, 'Data')
+SAVE_DIR_ROOT = join(ALM_DIR, 'Exp')
+INFINIGRAM_INDEX_PATH = join(ALM_DIR, 'infini-gram-indexes')
 
 # individual datasets...
 BABYLM_DATA_DIR = join(DATA_DIR_ROOT, 'babylm')
-
-DATA_DIR_ROOT = join(ALM_DIR, 'Data')
-INFINIGRAM_INDEX_PATH = join(ALM_DIR, 'infini-gram-indexes')
-SAVE_DIR_ROOT = join(ALM_DIR, 'Exp')
 
 # hugging face token
 TOKEN_HF = ""

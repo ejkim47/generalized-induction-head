@@ -1,5 +1,5 @@
-<h1 align="center"> 🔍 Induction-Gram 🔍 </h1>
-<p align="center"> <b>Interpretable Language Modeling via Induction-head Ngram Models</b>  (<a href="https://arxiv.org/abs/2411.00066">Kim*, Mantena* et al. 2024</a>). 
+<h1 align="center"> 🔍 Generalized Induction-Head Model (GIM) 🔍 </h1>
+<p align="center"> <b>Interpretable Next-token Prediction via the Generalized Induction Head</b>  (<a href="https://arxiv.org/abs/2411.00066">Kim*, Mantena* et al. 2024</a>). 
 </p>
 
 <p align="center">
@@ -9,14 +9,15 @@
 
 ![](data/overview.png)
 
-> Recent large language models (LLMs) have excelled across a wide range of tasks, but their use in high-stakes and compute-limited settings has intensified the demand for interpretability and efficiency. We address this need by proposing Induction-head ngram models (Induction-Gram), a method that builds an efficient, interpretable LM by bolstering modern ngram models with a hand-engineered "induction head". This induction head uses a custom neural similarity metric to efficiently search the model's input context for potential next-word completions. This process enables Induction-Gram to provide ngram-level grounding for each generated token. Moreover, experiments show that this simple method significantly improves next-word prediction over baseline interpretable models (up to 26%p) and can be used to speed up LLM inference for large models through speculative decoding. We further study Induction-Gram in a natural-language neuroscience setting, where the goal is to predict the next fMRI response in a sequence. It again provides a significant improvement over interpretable models (20% relative increase in the correlation of predicted fMRI responses), potentially enabling deeper scientific investigation of language selectivity in the brain.
+> While large transformer models excel in predictive performance, their lack of interpretability restricts their usefulness in high-stakes domains. To remedy this, we propose the Generalized Induction-Head Model (GIM), an interpretable model for next-token prediction inspired by the observation of “induction heads” in LLMs. GIM is a retrieval-based module that identifies similar sequences in the input context by combining exact n-gram matching and fuzzy matching based on a neural similarity metric. We evaluate GIM in two settings: language modeling and fMRI response prediction. In language modeling, GIM improves next-token prediction by up to 25%p over interpretable baselines, significantly narrowing the gap with black-box LLMs. In an fMRI setting, GIM improves neural response prediction by 20% and offers insights into the language selectivity of the brain. GIM represents a significant step toward uniting interpretability and performance across domains. The code is available at https://github.com/ejkim47/generalized-induction-head.
 
 
 ### Setup
 - Clone the repo and run `pip install -e .` to install the `alm` package locally
-- Set paths/env variables in `alm/config.py` to point to the correct directories to store data
+- Set paths/env variables in `alm/config.py` and `deep_fmri/encoding/config.py` to point to the correct directories to store data
 - Experiments
-  - For language modeling experiments, please refer to `experiments/readme.md`.
+  - For language modeling experiments, please refer to `experiments_lang/readme.md`.
+  - For fMRI experiments, please refer to `experiments_fmri/readme.md`.
 
 
 ### Organization
@@ -24,14 +25,20 @@
   - `alm/config.py` is the configuration file that points to where things should be stored
   - `alm/data` contains data utilities
   - `alm/models` contains source for models
+    - `alm/models/build_infinigram_py` is heavily borrowed from [Infini-gram implementation](https://github.com/AlexWan0/infini-gram).
 - `data` contains code for preprocessing data
-- `experiments` contains code for language modeling experiments
+- `deep_fmri` is the package for fmri experiments
+  - heavily borrowed from [deep-fMRI-dataset](https://github.com/HuthLab/deep-fMRI-dataset/tree/master)
+- `experiments_lang` contains code for language modeling experiments
+- `experiments_fmri` contains code for fmri experiments
+  - heavily borrowed from [deep-fMRI-dataset](https://github.com/HuthLab/deep-fMRI-dataset/tree/master)
+
 
 ### Citation
 If you find this work useful, please cite:
 ```r
 @misc{kim2024inductiongram,
-      title={Interpretable Language Modeling via Induction-head Ngram Models}, 
+      title={Interpretable Next-token Prediction via the Generalized Induction Head}, 
       author={Eunji Kim and Sriya Mantena and Weiwei Yang and Chandan Singh and Sungroh Yoon and Jianfeng Gao},
       year={2024},
       eprint={2411.00066},

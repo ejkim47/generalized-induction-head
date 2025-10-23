@@ -39,7 +39,7 @@ required_pypi = [
     'sympy',
     'tables',
     'tabulate',
-    'tdqm',
+    'tqdm',
     'tokenizers',
     'tqdm',
     'bitsandbytes',
@@ -48,24 +48,21 @@ required_pypi = [
 
 
 setuptools.setup(
-    name="alm and encoding",
+    name="alm and deep_fmri",
     version="0.01",
-    author="Microsoft Research",
-    author_email="",
     description="Experiments with alternative approaches to language modeling.",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/csinva/gpt-alt-lm",
     packages=setuptools.find_packages(
+        include=['alm', 'deep_fmri'],
         exclude=['tests', 'tests.*', '*.test.*']
     ),
+    install_requires=required_pypi,
     python_requires='>=3.6',
     classifiers=[
         "Programming Language :: Python :: 3",
         "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
     ],
-    install_requires=required_pypi,
 )
-
 
